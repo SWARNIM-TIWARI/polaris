@@ -84,7 +84,7 @@ polaris/
 1. **Clone the repository**
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/polaris.git
+git clone https://github.com/SWARNIM-TIWARI/polaris.git
 cd polaris
 ```
 
@@ -120,6 +120,9 @@ pip install -r requirements.txt
 ```bash
 python src/main.py
 ```
+
+> **Note:** `polaris.duckdb` is not included in the repo. Running `python src/main.py`
+> will automatically generate it inside the `data/` folder on first run.
 
 6. **Inspect stored results**
 
@@ -207,4 +210,5 @@ This project is licensed under the [MIT License](LICENSE).
 
 ---
 
+*Built to demonstrate that constraints, governance, and failure awareness matter as much as model performance in real operational systems.*
 *Built to demonstrate that constraints, governance, and failure awareness matter as much as model performance in real operational systems.*
