@@ -1,6 +1,6 @@
-# 🧭 POLARIS — Policy & Operational Risk Intelligence Simulator
+# 🧭 POLARIS: Policy & Operational Risk Intelligence Simulator
 
-An operational decision intelligence framework that stress-tests policies under uncertainty, demand shocks and tail-risk scenarios.
+An operational decision intelligence framework that stress tests policies under uncertainty, demand shocks and tail risk scenarios.
 
 > **Design Philosophy:** Decision quality is defined by robustness under failure not average performance. POLARIS is built to surface tradeoffs not hide them.
 
@@ -210,5 +210,4 @@ This project is licensed under the [MIT License](LICENSE).
 
 ---
 
-*Built to demonstrate that constraints, governance and failure awareness matter as much as model performance in real operational systems.*
 *Built to demonstrate that constraints, governance and failure awareness matter as much as model performance in real operational systems.*
