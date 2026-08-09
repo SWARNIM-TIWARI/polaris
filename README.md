@@ -1,35 +1,35 @@
 # 🧭 POLARIS — Policy & Operational Risk Intelligence Simulator
 
-An operational decision intelligence framework that stress-tests policies under uncertainty, demand shocks, and tail-risk scenarios.
+An operational decision intelligence framework that stress-tests policies under uncertainty, demand shocks and tail-risk scenarios.
 
-> **Design Philosophy:** Decision quality is defined by robustness under failure — not average performance. POLARIS is built to surface tradeoffs, not hide them.
+> **Design Philosophy:** Decision quality is defined by robustness under failure not average performance. POLARIS is built to surface tradeoffs not hide them.
 
 ---
 
 ## 🚀 Features
 
-- 🔁 Multi-policy simulation engine comparing human heuristics, conservative strategies, and constrained RL
+- 🔁 Multi policy simulation engine comparing human heuristics, conservative strategies and constrained RL
 - 🌪️ Chaos injection with demand spikes and black swan events
-- 📊 Bayesian demand modeling with worst-case estimation
-- ⚠️ Risk-aware metrics: CVaR, regret, and expected cost
+- 📊 Bayesian demand modeling with worst case estimation
+- ⚠️ Risk aware metrics: CVaR, regret and expected cost
 - 🛑 Human-in-the-loop `DecisionGovernor` that throttles unsafe orders
-- 🗃️ DuckDB analytics pipeline — single source of truth for all runs, metrics, and policy registry
+- 🗃️ DuckDB analytics pipeline is the single source of truth for all runs, metrics and policy registry
 - 📋 Governance framework with explicit failure documentation and traceable decisions
 
 ---
 
 ## 🧠 Key Insight
 
-Results vary across runs by design — POLARIS simulates random demand to stress-test policies under uncertainty. But the pattern holds consistently:
+Results vary across runs by design. POLARIS simulates random demand to stress test policies under uncertainty. But the pattern holds consistently:
 
 | Policy | Avg Cost (typical range) | CVaR (typical range) |
 |---|---|---|
 | Heuristic | ~120–126 | ~220–250 |
 | RL_Constrained | ~93–114 | ~354–411 |
 
-RL consistently wins on average cost. The Heuristic consistently wins on tail risk (CVaR). The tradeoff is **structural, not a fluke** — it holds regardless of the random scenario generated.
+RL consistently wins on average cost. The Heuristic consistently wins on tail risk (CVaR). The tradeoff is **structural, not a fluke**. It holds regardless of the random scenario generated.
 
-The right policy depends on your risk appetite, not just your average performance. POLARIS is built to surface exactly this tension.
+The right policy depends on your risk appetite not just your average performance. POLARIS is built to surface exactly this tension.
 
 ---
 
@@ -56,13 +56,13 @@ polaris/
 ├── requirements.txt
 │
 ├── src/
-│   ├── main.py           # Entry point — runs all scenarios and stores results
+│   ├── main.py           # Entry point. Runs all scenarios and stores results
 │   ├── env.py            # Inventory environment (step, cost, stockout logic)
 │   ├── simulator.py      # Core simulation loop
 │   ├── policies.py       # Human heuristic and AI policy definitions
 │   ├── rl.py             # Q-learning policy with tabular state space
-│   ├── bayes.py          # Bayesian demand estimator with worst-case projection
-│   ├── chaos.py          # Chaos engine — demand spikes and black swan events
+│   ├── bayes.py          # Bayesian demand estimator with worst case projection
+│   ├── chaos.py          # Chaos engine. Demand spikes and black swan events
 │   ├── governor.py       # Human-in-the-loop decision governor
 │   ├── learning.py       # Volatility risk band classifier
 │   ├── risk.py           # CVaR and tail risk calculations
@@ -149,12 +149,12 @@ Demand Scenarios (baseline / high_volatility)
   └──────────────────────────┘
          ↓
   Decision Governor
-  (human-in-the-loop throttle)
+  (human in the loop throttle)
          ↓
   Inventory Environment
   (cost, stockout, inventory)
          ↓
-  DuckDB — runs, daily_metrics, policies
+  DuckDB runs, daily_metrics, policies
 ```
 
 ---
@@ -177,10 +177,10 @@ POLARIS follows five core governance principles:
 1. Policies are **explicit** and versioned in the database
 2. Simulations are **traceable** with scenario labels
 3. DuckDB is the **single source of truth**
-4. Failures are **surfaced**, not hidden
+4. Failures are **surfaced** not hidden
 5. Any automation requires **human approval**
 
-See [`GOVERNANCE.md`](GOVERNANCE.md) for the full framework including policy table, metrics definitions, and future extensions.
+See [`GOVERNANCE.md`](GOVERNANCE.md) for the full framework including policy table, metrics definitions & future extensions.
 
 ---
 
@@ -188,19 +188,19 @@ See [`GOVERNANCE.md`](GOVERNANCE.md) for the full framework including policy tab
 
 These are documented intentionally:
 
-- RL policy uses a simple tabular Q-learner — not suitable for continuous or high-dimensional state spaces
-- Bayesian updater uses exponential smoothing, not a full posterior — fast but approximate
+- RL policy uses a simple tabular Q-learner. It's not suitable for continuous or high dimensional state spaces
+- Bayesian updater uses exponential smoothing not a full posterior which is fast but approximate
 - Fairness and equity considerations across supply chain stakeholders are not modeled
-- This system is intended for **educational and research purposes**, not live operational deployment
+- This system is intended for **educational and research purposes** not live operational deployment yet
 
 ---
 
 ## 🔭 Future Direction
 
 - **FastAPI** endpoints for policy evaluation via REST API
-- **Airflow** pipelines for scheduled compliance and stress-testing
-- **Cloud deployment** (AWS/Azure) for enterprise-scale decision intelligence
-- **Role-based access control** and audit logging
+- **Airflow** pipelines for scheduled compliance and stress testing
+- **Cloud deployment** (AWS/Azure) for enterprise scale decision intelligence
+- **Role based access control** and audit logging
 
 ---
 
@@ -210,5 +210,5 @@ This project is licensed under the [MIT License](LICENSE).
 
 ---
 
-*Built to demonstrate that constraints, governance, and failure awareness matter as much as model performance in real operational systems.*
-*Built to demonstrate that constraints, governance, and failure awareness matter as much as model performance in real operational systems.*
+*Built to demonstrate that constraints, governance and failure awareness matter as much as model performance in real operational systems.*
+*Built to demonstrate that constraints, governance and failure awareness matter as much as model performance in real operational systems.*
